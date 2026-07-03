@@ -1,25 +1,25 @@
 /** @odoo-module **/
 
 import { registry } from "@web/core/registry";
-import { user } from "@web/core/user";
 
-import { Component, onWillDestroy, useRef } from "@odoo/owl";
+const { Component, hooks } = owl;
+const { onWillUnmount, useRef } = hooks;
 
 class CyberOdooStudioSystray extends Component {
-    static template = "cyber_odoo_studio.SystrayItem";
-    static props = {};
-
     setup() {
         this.rootRef = useRef("root");
         this.flyInterval = null;
         this.moveCount = 0;
 
-        onWillDestroy(() => {
-            if (this.flyInterval) {
-                clearInterval(this.flyInterval);
-            }
-            document.body.classList.remove("cy_studio_hunt_mode");
-        });
+        onWillUnmount(() => this._cleanup());
+    }
+
+    _cleanup() {
+        if (this.flyInterval) {
+            clearInterval(this.flyInterval);
+            this.flyInterval = null;
+        }
+        document.body.classList.remove("cy_studio_hunt_mode");
     }
 
     _evade(ev) {
@@ -70,9 +70,12 @@ class CyberOdooStudioSystray extends Component {
     }
 }
 
+CyberOdooStudioSystray.template = "cyber_odoo_studio.SystrayItem";
+CyberOdooStudioSystray.props = {};
+
 export const systrayItem = {
     Component: CyberOdooStudioSystray,
-    isDisplayed: () => user.isSystem,
+    isDisplayed: (env) => Boolean(env.services.user && env.services.user.isSystem),
 };
 
 registry.category("systray").add("StudioSystrayItem", systrayItem, { sequence: 1, force: true });

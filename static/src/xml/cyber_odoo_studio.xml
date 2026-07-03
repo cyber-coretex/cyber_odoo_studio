@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
 
-<t t-name="cyber_odoo_studio.SystrayItem">
+<t t-name="cyber_odoo_studio.SystrayItem" owl="1">
     <div class="o_web_studio_navbar_item d-none d-md-inline-block cy_studio_systray_jumper"
          t-ref="root"
          t-on-pointerenter="_evade"

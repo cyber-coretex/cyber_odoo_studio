@@ -17,8 +17,10 @@
     'assets': {
         'web.assets_backend': [
             'cyber_odoo_studio/static/src/js/cyber_odoo_studio.js',
-            'cyber_odoo_studio/static/src/xml/cyber_odoo_studio.xml',
             'cyber_odoo_studio/static/src/scss/cyber_odoo_studio.scss',
+        ],
+        'web.assets_qweb': [
+            'cyber_odoo_studio/static/src/xml/cyber_odoo_studio.xml',
         ],
     },
     'installable': True,

@@ -1,6 +1,10 @@
 /** @odoo-module **/
 
 import { registry } from "@web/core/registry";
+// Force web_studio's systray_item module to register "StudioSystrayItem" first,
+// so our forced override below always runs after it (avoids a load-order race
+// that otherwise throws DuplicatedKeyError from web_studio's own registry.add).
+import "@web_studio/systray_item/systray_item";
 
 const { Component, hooks } = owl;
 const { onWillUnmount, useRef } = hooks;

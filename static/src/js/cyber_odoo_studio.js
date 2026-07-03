@@ -1,0 +1,78 @@
+/** @odoo-module **/
+
+import { registry } from "@web/core/registry";
+import { user } from "@web/core/user";
+
+import { Component, onWillDestroy, useRef } from "@odoo/owl";
+
+class CyberOdooStudioSystray extends Component {
+    static template = "cyber_odoo_studio.SystrayItem";
+    static props = {};
+
+    setup() {
+        this.rootRef = useRef("root");
+        this.flyInterval = null;
+        this.moveCount = 0;
+
+        onWillDestroy(() => {
+            if (this.flyInterval) {
+                clearInterval(this.flyInterval);
+            }
+            document.body.classList.remove("cy_studio_hunt_mode");
+        });
+    }
+
+    _evade(ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        this._moveButton(ev.clientX, ev.clientY);
+        this._startFlying();
+    }
+
+    _startFlying() {
+        if (!this.flyInterval) {
+            this.flyInterval = setInterval(() => this._moveButton(), 900);
+        }
+        document.body.classList.add("cy_studio_hunt_mode");
+    }
+
+    _moveButton(pointerX = window.innerWidth / 2, pointerY = 0) {
+        const root = this.rootRef.el;
+        if (!root) {
+            return;
+        }
+
+        const padding = 16;
+        const minDistance = 180;
+        const width = root.offsetWidth || 42;
+        const height = root.offsetHeight || 42;
+        const maxX = Math.max(padding, window.innerWidth - width - padding);
+        const maxY = Math.max(padding, window.innerHeight - height - padding);
+        let nextX = padding;
+        let nextY = padding;
+
+        for (let attempt = 0; attempt < 25; attempt++) {
+            nextX = padding + Math.random() * (maxX - padding);
+            nextY = padding + Math.random() * (maxY - padding);
+
+            if (Math.hypot(nextX - pointerX, nextY - pointerY) > minDistance) {
+                break;
+            }
+        }
+
+        this.moveCount += 1;
+        root.style.position = "fixed";
+        root.style.left = `${nextX}px`;
+        root.style.top = `${nextY}px`;
+        root.style.zIndex = "2147483647";
+        root.style.transition = "left 120ms ease-out, top 120ms ease-out, transform 120ms ease-out";
+        root.style.transform = `rotate(${this.moveCount % 2 ? -10 : 10}deg)`;
+    }
+}
+
+export const systrayItem = {
+    Component: CyberOdooStudioSystray,
+    isDisplayed: () => user.isSystem,
+};
+
+registry.category("systray").add("StudioSystrayItem", systrayItem, { sequence: 1, force: true });

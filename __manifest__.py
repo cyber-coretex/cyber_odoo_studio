@@ -1,0 +1,24 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Cyber Odoo Studio',
+    'summary': 'Makes the Odoo Studio button evade pointer interactions',
+    'version': '0.1',
+    'author': 'Cyber',
+    'license': 'Other proprietary',
+    'maintainer': 'Cyber',
+    'category': 'Extra Tools',
+    'depends': ['web_studio'],
+    'description': """Cyber Odoo Studio keeps the Studio button visible but evasive.
+
+     30.06.2026 - Init V18
+
+    """,
+    'assets': {
+        'web.assets_backend': [
+            'cyber_odoo_studio/static/src/js/cyber_odoo_studio.js',
+            'cyber_odoo_studio/static/src/xml/cyber_odoo_studio.xml',
+            'cyber_odoo_studio/static/src/scss/cyber_odoo_studio.scss',
+        ],
+    },
+    'installable': True,
+}

@@ -1,0 +1,48 @@
+.cy_studio_systray_jumper {
+    position: relative;
+    overflow: visible;
+}
+
+.cy_studio_systray_jumper,
+.cy_studio_systray_jumper * {
+    cursor: url("/cyber_odoo_studio/static/src/img/flyswatter_cursor.png") 18 18, crosshair;
+}
+
+.cy_studio_hunt_mode,
+.cy_studio_hunt_mode * {
+    cursor: url("/cyber_odoo_studio/static/src/img/flyswatter_cursor.png") 18 18, crosshair !important;
+}
+
+.cy_studio_mosquito {
+    position: absolute;
+    right: -1.25rem;
+    top: -0.85rem;
+    z-index: 1;
+    width: 2.25rem;
+    height: 2.25rem;
+    object-fit: contain;
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0.15rem 0.18rem rgba(0, 0, 0, 0.28));
+    transform-origin: center;
+    animation: cy-studio-mosquito-buzz 180ms infinite alternate ease-in-out;
+    transition: opacity 120ms ease-out;
+}
+
+.cy_studio_hunt_mode .cy_studio_mosquito {
+    opacity: 1;
+}
+
+.cy_studio_systray_jumper .o_nav_entry {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes cy-studio-mosquito-buzz {
+    from {
+        transform: translate(-0.08rem, 0.04rem) rotate(-7deg);
+    }
+    to {
+        transform: translate(0.08rem, -0.04rem) rotate(8deg);
+    }
+}

@@ -2,7 +2,7 @@
 {
     'name': 'Cyber Odoo Studio',
     'summary': 'Makes the Odoo Studio button evade pointer interactions',
-    'version': '0.1',
+    'version': '18.0.1.0.0',
     'author': 'Cyber',
     'license': 'Other proprietary',
     'maintainer': 'Cyber',
